@@ -36,7 +36,11 @@ object AppModule {
     @Singleton
     fun provideNominatimService(): com.example.staybuddy.data.api.NominatimService {
         val interceptor = okhttp3.logging.HttpLoggingInterceptor().apply {
-            level = okhttp3.logging.HttpLoggingInterceptor.Level.BODY
+            level = if (com.example.staybuddy.BuildConfig.DEBUG) {
+                okhttp3.logging.HttpLoggingInterceptor.Level.BODY
+            } else {
+                okhttp3.logging.HttpLoggingInterceptor.Level.NONE
+            }
         }
         val client = okhttp3.OkHttpClient.Builder()
             .addInterceptor(interceptor)
@@ -61,7 +65,11 @@ object AppModule {
     fun providePhotonService(): com.example.staybuddy.data.api.PhotonService {
         val client = okhttp3.OkHttpClient.Builder()
             .addInterceptor(okhttp3.logging.HttpLoggingInterceptor().apply {
-                level = okhttp3.logging.HttpLoggingInterceptor.Level.BASIC
+                level = if (com.example.staybuddy.BuildConfig.DEBUG) {
+                    okhttp3.logging.HttpLoggingInterceptor.Level.BASIC
+                } else {
+                    okhttp3.logging.HttpLoggingInterceptor.Level.NONE
+                }
             })
             .addInterceptor { chain ->
                 val request = chain.request().newBuilder()
@@ -84,7 +92,11 @@ object AppModule {
     fun provideMapboxGeocodingService(): com.example.staybuddy.data.api.MapboxGeocodingService {
         val client = okhttp3.OkHttpClient.Builder()
             .addInterceptor(okhttp3.logging.HttpLoggingInterceptor().apply {
-                level = okhttp3.logging.HttpLoggingInterceptor.Level.BASIC
+                level = if (com.example.staybuddy.BuildConfig.DEBUG) {
+                    okhttp3.logging.HttpLoggingInterceptor.Level.BASIC
+                } else {
+                    okhttp3.logging.HttpLoggingInterceptor.Level.NONE
+                }
             })
             .build()
 
@@ -100,7 +112,11 @@ object AppModule {
     @Singleton
     fun provideNotificationApi(): com.example.staybuddy.data.api.NotificationApi {
         val interceptor = okhttp3.logging.HttpLoggingInterceptor().apply {
-            level = okhttp3.logging.HttpLoggingInterceptor.Level.BODY
+            level = if (com.example.staybuddy.BuildConfig.DEBUG) {
+                okhttp3.logging.HttpLoggingInterceptor.Level.BODY
+            } else {
+                okhttp3.logging.HttpLoggingInterceptor.Level.NONE
+            }
         }
         val client = okhttp3.OkHttpClient.Builder()
             .addInterceptor(interceptor)

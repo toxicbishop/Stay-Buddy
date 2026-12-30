@@ -28,7 +28,7 @@ service cloud.firestore {
       // Own doc readable for login/session; the full roster only for admins
       // who can manage admins. Normal app users can no longer enumerate
       // admin emails/roles.
-      allow read: if request.auth.uid == adminId || hasPermission('admins.manage');
+      allow read: if request.auth != null && (request.auth.uid == adminId || hasPermission('admins.manage'));
       allow write: if false;  // Admin SDK only
     }
 
@@ -124,10 +124,10 @@ service cloud.firestore {
       allow write: if hasPermission('config.manage');
     }
 
-    // Location aliases (readable by all users in app, writable by authenticated admin users)
+    // Location aliases (readable by all users in app, writable by admins with config.manage)
     match /location_aliases/{aliasId} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if hasPermission('config.manage');
     }
 
     // City promotions (readable by all users, writable by admin)

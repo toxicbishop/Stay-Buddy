@@ -50,7 +50,9 @@ class StayBuddyMessagingService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         super.onNewToken(token)
-        Log.d("FCM", "New FCM Token: $token")
+        if (com.example.staybuddy.BuildConfig.DEBUG) {
+            Log.d("FCM", "New FCM token received")
+        }
         val userId = auth.currentUser?.uid ?: return
         serviceScope.launch {
             try {

@@ -19,7 +19,16 @@ updates:
       - "firebase"
 
   - package-ecosystem: "npm"
-    directory: "/staybuddy-backend"
+    directory: "/stay-buddy-backend"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "backend"
+
+  - package-ecosystem: "npm"
+    directory: "/stay-buddy-worker"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
