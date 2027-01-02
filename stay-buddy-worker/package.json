@@ -8,12 +8,12 @@
     "deploy": "wrangler deploy"
   },
   "dependencies": {
-    "@notionhq/client": "^2.2.15",
-    "googleapis": "^191.0.0",
+    "@notionhq/client": "^5.35.2",
+    "googleapis": "^173.0.0",
     "node-fetch": "^3.3.2"
   },
   "devDependencies": {
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "brace-expansion": "^2.1.4",
